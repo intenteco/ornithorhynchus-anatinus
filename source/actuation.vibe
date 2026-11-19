@@ -1,0 +1,218 @@
+module <https://intenteco.org/ornithorhynchus-anatinus/actuation>;
+import "vibe:0.1/math" as m;
+import "vibe:0.3/nquin" as nquin;
+
+requires [capability("capability.invoke")];
+
+// Ornithorhynchus anatinus (Shaw, 1799) — Platypus Runtime Actuation & Ethogram
+// Implements InstanceState64 ontogenetic stages (burrow_hatchling_puggle, juvenile_emergent,
+// adult_female, spurred_adult_male), alternating forelimb underwater rowing, terrestrial crawl
+// with folded forepaw webs, benthic bill electrosweep foraging, male calcaneal spur defense,
+// and monotreme thermal/electrosensory/acoustic aura hooks.
+
+let parity = nquin.wire.compute_wire_parity([80, 108, 97, 116, 121]);
+
+// Resolve deterministic InstanceState64 ontogenetic stage and morphometric bounds
+pure fn resolve_instance_state64(
+    seed: i64,
+    ontogenetic_age_norm: f64,
+    site_vigor: f64,
+    sex_dimorphism_flag: i64,
+    calcaneal_spur_active: i64,
+    web_deploy_01: f64,
+    tail_fat_reserve_01: f64
+) -> Record {
+    let age = m.clamp(ontogenetic_age_norm, 0.0, 1.0);
+    let vigor = m.clamp(site_vigor, 0.45, 1.25);
+    let web = m.clamp(web_deploy_01, 0.0, 1.0);
+    let tail_fat = m.clamp(tail_fat_reserve_01, 0.0, 1.0);
+
+    if age < 0.20 {
+        return {
+            stage_id: "burrow_hatchling_puggle",
+            age_norm: age,
+            height_scale: (0.18 + (age / 0.20) * 0.34) * vigor,
+            independent_locomotion: false,
+            calcaneal_spur_present: false,
+            web_deploy_01: 0.0,
+            tail_fat_reserve_01: tail_fat,
+            seed: seed
+        };
+    };
+    if age < 0.48 {
+        let t = (age - 0.20) / 0.28;
+        return {
+            stage_id: "juvenile_emergent",
+            age_norm: age,
+            height_scale: (0.52 + t * 0.32) * vigor,
+            independent_locomotion: true,
+            calcaneal_spur_present: sex_dimorphism_flag == 1 && calcaneal_spur_active == 1,
+            web_deploy_01: web,
+            tail_fat_reserve_01: tail_fat,
+            seed: seed
+        };
+    };
+
+    let t = (age - 0.48) / 0.52;
+    if sex_dimorphism_flag == 1 {
+        return {
+            stage_id: "spurred_adult_male",
+            age_norm: age,
+            height_scale: (0.92 + t * 0.23) * vigor,
+            independent_locomotion: true,
+            calcaneal_spur_present: calcaneal_spur_active == 1,
+            web_deploy_01: web,
+            tail_fat_reserve_01: tail_fat,
+            seed: seed
+        };
+    };
+
+    return {
+        stage_id: "adult_female",
+        age_norm: age,
+        height_scale: (0.82 + t * 0.16) * vigor,
+        independent_locomotion: true,
+        calcaneal_spur_present: false,
+        web_deploy_01: web,
+        tail_fat_reserve_01: tail_fat,
+        seed: seed
+    };
+}
+
+// Evaluate alternating forelimb rowing thrust & bill electrosweep frequency
+pure fn evaluate_semiaquatic_rowing(swim_effort_01: f64, web_deploy_01: f64, flow_ms: f64) -> Record {
+    let effort = m.clamp(swim_effort_01, 0.0, 1.0);
+    let web = m.clamp(web_deploy_01, 0.0, 1.0);
+    let flow = m.clamp(flow_ms, 0.0, 1.5);
+    let stroke_hz = 1.5 + 1.1 * effort;
+    let thrust_n = 6.8 * effort * (0.45 + 0.55 * web);
+    let bill_sweep_hz = 2.0 + 1.2 * effort * (1.0 - 0.20 * flow);
+    return {
+        alternating_stroke_hz: stroke_hz,
+        rowing_thrust_n: thrust_n,
+        bill_electrosweep_hz: bill_sweep_hz
+    };
+}
+
+// Locomotor & electro-foraging state machine
+effect fn step_pulse(
+    speed_m_s: f64,
+    turn_rate_rad_s: f64,
+    submerged_01: f64,
+    threat_01: f64,
+    dt_sec: f64,
+    state64: Record
+) budget(steps: 5000) -> Record {
+    let spd = m.clamp(speed_m_s, 0.0, 1.35);
+    let sub = m.clamp(submerged_01, 0.0, 1.0);
+    let threat = m.clamp(threat_01, 0.0, 1.0);
+
+    let mut behavior_mode = "terrestrial_knuckle_crawl";
+    let mut macro_state = "foraging_sniff";
+    let mut cervical_pitch = -0.14;
+    let mut web_deployed = state64.web_deploy_01;
+    let mut spur_strike_01 = 0.0;
+
+    if !state64.independent_locomotion {
+        behavior_mode = "burrow_puggle_sheltered";
+        macro_state = "idle";
+        cervical_pitch = -0.05;
+        web_deployed = 0.0;
+    } else if threat > 0.70 && state64.calcaneal_spur_present {
+        behavior_mode = "male_calcaneal_spur_defense";
+        macro_state = "alert_scan";
+        cervical_pitch = 0.08;
+        spur_strike_01 = 0.95;
+    } else if sub > 0.5 && spd >= 0.85 {
+        behavior_mode = "alternating_forelimb_rowing";
+        macro_state = "locomotion";
+        cervical_pitch = -0.06;
+        web_deployed = 1.0;
+    } else if sub > 0.5 {
+        behavior_mode = "underwater_benthic_electro_foraging";
+        macro_state = "foraging_sniff";
+        cervical_pitch = -0.24;
+        web_deployed = 0.95;
+    } else if spd < 0.12 {
+        behavior_mode = "creek_bank_rest";
+        macro_state = "idle";
+        cervical_pitch = -0.08;
+        web_deployed = 0.15;
+    } else {
+        behavior_mode = "terrestrial_knuckle_crawl";
+        macro_state = "foraging_sniff";
+        cervical_pitch = -0.16;
+        web_deployed = 0.10;
+    };
+
+    let rig_step = capability.invoke("hypermedia.kinetics.rig_biomechanical_archetype", {
+        archetype: "monotreme_semi_aquatic",
+        macro_state: macro_state,
+        speed_m_s: spd,
+        turn_rate_rad_s: m.clamp(turn_rate_rad_s, -2.5, 2.5),
+        dt_sec: m.clamp(dt_sec, 0.001, 0.1),
+        head_pitch: cervical_pitch,
+        emit_emf_qac: false
+    });
+
+    let nla = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
+        strips: [
+            {
+                name: "rowing_to_benthic_electrosweep",
+                start_time: 0.0,
+                end_time: 1.0,
+                weight: 1.0,
+                blend_mode: "replace",
+                start_val: [0.0, cervical_pitch, 0.0],
+                end_val: [0.28, -0.22, spur_strike_01],
+                transition: "sine"
+            }
+        ],
+        eval_time: m.clamp(m.max(sub, spur_strike_01), 0.0, 1.0)
+    });
+
+    let rowing = evaluate_semiaquatic_rowing(m.clamp(spd / 1.35, 0.0, 1.0), web_deployed, 0.25);
+
+    return {
+        behavior_mode: behavior_mode,
+        macro_state: macro_state,
+        cervical_pitch_rad: cervical_pitch,
+        web_deployed_01: web_deployed,
+        spur_strike_01: spur_strike_01,
+        rowing: rowing,
+        nla_eval: nla,
+        rig: rig_step
+    };
+}
+
+// Aura hook: monotreme thermal envelope (32.0 C, 1.99 W BMR), bill electrosensory dipole (50-250 uV/cm) & burrow growl (140-520 Hz)
+effect fn evaluate_aura(
+    bmr_watts: f64,
+    body_temp_c: f64,
+    submerged_01: f64,
+    disturbed_01: f64
+) budget(steps: 2000) -> Record {
+    let metabolic_gain = m.clamp(bmr_watts / 1.99, 0.5, 1.8);
+    let electro_active = submerged_01 > 0.35;
+    let bill_dipole_uv_cm = if electro_active { 165.0 } else { 40.0 };
+    let vocal_active = disturbed_01 > 0.55 && submerged_01 < 0.25;
+    let growl_amplitude = if vocal_active { 0.72 } else { 0.0 };
+
+    return {
+        body_temp_c: body_temp_c,
+        bmr_watts: bmr_watts,
+        ir_wavelength_nm: 9510.0,
+        metabolic_gain: metabolic_gain,
+        electroreception_active: electro_active,
+        bill_dipole_uv_cm: bill_dipole_uv_cm,
+        burrow_growl_active: vocal_active,
+        burrow_growl_amplitude: growl_amplitude,
+        call_fundamental_hz: 145.0,
+        call_band_hz: [140.0, 520.0]
+    };
+}
+
+// Default pulse / aura verification binding for spurred adult male benthic electro-foraging state
+let default_state64 = resolve_instance_state64(1201, 0.82, 1.0, 1, 1, 0.95, 0.78);
+let pulse = step_pulse(0.55, 0.08, 0.85, 0.10, 0.033, default_state64);
+let aura = evaluate_aura(1.99, 32.0, 0.85, 0.10);

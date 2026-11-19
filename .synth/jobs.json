@@ -1,0 +1,43 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "ornithorhynchus-anatinus-taxon-ttl",
+      "kind": "compile",
+      "title": "Ornithorhynchus anatinus taxon & biophysical Turtle",
+      "source_path": "eco-intent/ornithorhynchus-anatinus/ontology/taxon.ttl",
+      "out_q42": "intenteco-oana-12a-taxon.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794987000,
+      "updated_at": 1794987400,
+      "next_run_at": 0,
+      "last_run_at": 1794987400,
+      "last_status": "ok",
+      "last_sha256": "2b8e66134daafa6a75486e94b3cbac9b99d1f274a01affb7d809b4865386364f",
+      "last_q42": "C:\\github\\eco-intent\\ornithorhynchus-anatinus\\dist\\taxon.q42",
+      "production_q42": "C:\\github\\synth\\production\\intenteco-oana-12a-taxon.q42",
+      "quin_count": 516,
+      "run_count": 1
+    },
+    {
+      "id": "ornithorhynchus-anatinus-index-ttl",
+      "kind": "compile",
+      "title": "Ornithorhynchus anatinus DCAT index Turtle",
+      "source_path": "eco-intent/ornithorhynchus-anatinus/ontology/index.ttl",
+      "out_q42": "intenteco-oana-12a-index.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794987000,
+      "updated_at": 1794987386,
+      "next_run_at": 0,
+      "last_run_at": 1794987386,
+      "last_status": "ok",
+      "last_sha256": "f3a64f232a818012b2a5126d9f74be9ce8dad2a2f4d6f3027c251b80105e0d90",
+      "last_q42": "C:\\github\\eco-intent\\ornithorhynchus-anatinus\\dist\\index.q42",
+      "production_q42": "C:\\github\\synth\\production\\intenteco-oana-12a-index.q42",
+      "quin_count": 76,
+      "run_count": 1
+    }
+  ]
+}

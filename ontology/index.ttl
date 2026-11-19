@@ -1,0 +1,104 @@
+# Ornithorhynchus anatinus (Shaw, 1799) — DCAT Dataset & Package Distribution Manifest
+# Work-Packet: ECO-WP-12A (IntentEco South-Eastern Australia Species Cohort)
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dwc:    <http://rs.tdwg.org/dwc/terms/> .
+@prefix uberon: <http://purl.obolibrary.org/obo/UBERON_> .
+@prefix odrl:   <http://www.w3.org/ns/odrl/2/> .
+@prefix qualia: <urn:qualia:taxon:> .
+@prefix q42:    <urn:qualia:q42:> .
+@prefix rel:    <urn:qualia:release:ornithorhynchus-anatinus:> .
+@prefix member: <urn:qualia:member:ornithorhynchus-anatinus:> .
+
+qualia:ornithorhynchus_anatinus a dcat:Dataset ;
+    dct:title "Ornithorhynchus anatinus (Platypus) Species Hypermedia Dataset"@en ;
+    dct:description "Authoritative taxonomic, UBERON anatomical, monotreme osteology/myology, electrosensory & mechanosensory bill, dual-layer waterproof pelage, fan-webbed forepaws, male calcaneal venom spur, joint ROM, InstanceState64 ontogeny, benthic electro-foraging ecology, and biocultural Country dataset for Ornithorhynchus anatinus (Shaw, 1799) across South-Eastern Australia."@en ;
+    dct:identifier <urn:qualia:taxon:ornithorhynchus_anatinus> , <did:q42:taxon:ornithorhynchus_anatinus> ;
+    odrl:hasPolicy "SocialPermissiveCommons" ;
+    dct:hasPart member:taxon-ttl ,
+                member:taxon-q42 ,
+                member:index-q42 ,
+                member:claims-ledger ,
+                member:organ-electrosensory-bill ,
+                member:organ-torso-paddle-tail ,
+                member:organ-webbed-limbs-venom-spur ,
+                member:organ-osteology-myology ,
+                member:cad-vibe-planned ,
+                member:hmc-package-planned .
+
+member:taxon-ttl a dcat:Distribution ;
+    dct:title "Taxon & Biophysical Ontology Source (Turtle 1.1)"@en ;
+    dct:format "text/turtle" ;
+    dcat:accessURL <file:ontology/taxon.ttl> ;
+    q42:lifecycleStatus "authored_eco_wp_12a" .
+
+member:taxon-q42 a dcat:Distribution ;
+    dct:title "Sealed Taxon & Biophysical NQuin Volume (.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/taxon.q42> ;
+    prov:wasDerivedFrom member:taxon-ttl ;
+    q42:lifecycleStatus "compiled_eco_wp_12a" .
+
+member:index-q42 a dcat:Distribution ;
+    dct:title "Sealed DCAT Package Index NQuin Volume (.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/index.q42> ;
+    q42:lifecycleStatus "compiled_eco_wp_12a" .
+
+member:claims-ledger a dcat:Distribution ;
+    dct:title "Pinned 193-Row + VERT-01..14 Model Production Claims Ledger (catalogue 2026-10-24.2)"@en ;
+    dct:format "application/json" ;
+    dcat:accessURL <file:dossier/claims.json> ;
+    q42:catalogueVersion "2026-10-24.2" ;
+    q42:catalogueSha256 "c0cb76151bf5d0776afaae4d59d7427efb65633bf359d3f4c2bda83c361c91cb" ;
+    q42:lifecycleStatus "initialized_eco_wp_12a" .
+
+member:organ-electrosensory-bill a dcat:Distribution ;
+    dct:title "Electrosensory Duck Bill, Cutaneous Shield Flaps, Cranium & Ocular-Auricular Furrow (UBERON:0000975, UBERON:0001456)"@en ;
+    q42:uberonRoot "UBERON:0000975" ;
+    q42:subsystemList "UBERON:0000975, UBERON:0001456, UBERON:0003129, UBERON:0004096" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_12b" .
+
+member:organ-torso-paddle-tail a dcat:Distribution ;
+    dct:title "Hydrodynamic Torpedo Torso, Dual-Layer Waterproof Pelage & Fat-Storing Paddle Tail (UBERON:0001130, UBERON:0002415)"@en ;
+    q42:uberonRoot "UBERON:0001130" ;
+    q42:subsystemList "UBERON:0001130, UBERON:0002415, UBERON:0002416, UBERON:0002099, UBERON:0000162" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_12b" .
+
+member:organ-webbed-limbs-venom-spur a dcat:Distribution ;
+    dct:title "Alternating-Stroke Fan-Webbed Forepaws & Male Calcaneal Venom-Spurred Hindlimbs (UBERON:0002102, UBERON:0002103)"@en ;
+    q42:uberonRoot "UBERON:0002102" ;
+    q42:subsystemList "UBERON:0002102, UBERON:0002103, UBERON:0002398, UBERON:0002387, UBERON:0001465" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_12b" .
+
+member:organ-osteology-myology a dcat:Distribution ;
+    dct:title "Monotreme Osteology (17 Thoracic Ribs, T-Interclavicle, Epipubic Bones) & Swimmer Myology (UBERON:0001434, UBERON:0001630, 24-Joint PGA Rig)"@en ;
+    q42:uberonRoot "UBERON:0001434" ;
+    q42:subsystemList "UBERON:0001434, UBERON:0001630, UBERON:0002228, UBERON:0003661, UBERON:0000976, UBERON:0000981, UBERON:0002356, UBERON:0001498" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_12b" .
+
+member:cad-vibe-planned a dcat:Distribution ;
+    dct:title "Master 3-Layer VibeScript Zoological CAD Source (ECO-WP-12B Pending)"@en ;
+    dct:format "text/x-vibescript" ;
+    dcat:accessURL <file:source/ornithorhynchus-anatinus.vibe> ;
+    q42:lifecycleStatus "pending_eco_wp_12b" .
+
+member:hmc-package-planned a dcat:Distribution ;
+    dct:title "Verified Hypermedia Container (.hmc) + 10D Manifold + EMF + QAC (ECO-WP-12B Pending)"@en ;
+    dct:format "application/vnd.qualia.hmc" ;
+    dcat:accessURL <file:dist/ornithorhynchus-anatinus.hmc> ;
+    q42:lifecycleStatus "pending_eco_wp_12b" .
+
+rel:working a dcat:Dataset ;
+    dct:isVersionOf qualia:ornithorhynchus_anatinus ;
+    dct:identifier "working-eco-wp-12a" ;
+    rdfs:comment "Single species HMC architecture: individuals instantiate Ornithorhynchus anatinus via InstanceState64 (seed, ontogenetic_age_norm, height_scale, site_vigor, environmental_stress) across stages {burrow_hatchling_puggle, juvenile_emergent, adult_female, spurred_adult_male}."@en .
+
+qualia:ornithorhynchus_anatinus_template a rdfs:Class ;
+    rdfs:label "Ornithorhynchus anatinus Organism Template (InstanceState64)"@en ;
+    rdfs:comment "Organism template distinct from taxon concept, regional occurrence records, synthetic scene instances, and profile depictions (film, open_world_game, cartoon)."@en .

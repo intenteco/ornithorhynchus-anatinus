@@ -1,0 +1,125 @@
+{
+  "schema": "synth.semantic-bookmarks/v1",
+  "items": [
+    {
+      "id": "afd-ornithorhynchus-anatinus",
+      "url": "https://biodiversity.org.au/afd/taxa/ac61fd14-4950-4566-b384-304bd99ca75f",
+      "kind": "taxon_authority",
+      "title": "Australian Faunal Directory (AFD) — Ornithorhynchus anatinus (Shaw, 1799)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "ala-ornithorhynchus-anatinus",
+      "url": "https://bie.ala.org.au/species/https://biodiversity.org.au/afd/taxa/ac61fd14-4950-4566-b384-304bd99ca75f",
+      "kind": "species_profile",
+      "title": "Atlas of Living Australia (ALA) — Ornithorhynchus anatinus (Platypus)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "ala-bie-ws-ornithorhynchus-anatinus",
+      "url": "https://bie-ws.ala.org.au/ws/species/https://biodiversity.org.au/afd/taxa/ac61fd14-4950-4566-b384-304bd99ca75f.json",
+      "kind": "api",
+      "title": "Atlas of Living Australia (ALA) BIE JSON endpoint — Ornithorhynchus anatinus",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "gbif-ornithorhynchus-anatinus",
+      "url": "https://www.gbif.org/species/2433376",
+      "kind": "taxon_backbone",
+      "title": "GBIF Backbone — Ornithorhynchus anatinus (Shaw, 1799) [verified speciesKey 2433376, genusKey 2433375, familyKey 5940]",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "ncbi-ornithorhynchus-anatinus",
+      "url": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/9258/",
+      "kind": "taxonomy_molecular",
+      "title": "NCBI Taxonomy — Ornithorhynchus anatinus (TaxID 9258; genus Ornithorhynchus TaxID 9257)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "nsw-dpe-platypus",
+      "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/platypus",
+      "kind": "regional_profile",
+      "title": "NSW DCCEEW / Environment — Native Animal Facts: Platypus (Ornithorhynchus anatinus)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "nsw-bionet",
+      "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity/nsw-bionet",
+      "kind": "biodiversity_atlas",
+      "title": "NSW BioNet Atlas",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "vic-biodiversity-atlas",
+      "url": "https://vba.biodiversity.vic.gov.au/",
+      "kind": "biodiversity_atlas",
+      "title": "Victorian Biodiversity Atlas (DEECA) — Ornithorhynchus anatinus records",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "vic-wildlife-other-mammals",
+      "url": "https://www.wildlife.vic.gov.au/our-wildlife/other-mammals",
+      "kind": "regional_profile",
+      "title": "DEECA Wildlife Victoria — Platypus (Ornithorhynchus anatinus) FFG Act 1988 Vulnerable listing & fact sheets",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "australian-platypus-conservancy",
+      "url": "https://platypus.asn.au/",
+      "kind": "specialist_authority",
+      "title": "Australian Platypus Conservancy (APC) — Biology, Electroreception, Morphometrics & Riparian Conservation",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "tern-ontology",
+      "url": "https://w3id.org/tern/ontologies/tern/",
+      "kind": "ontology",
+      "title": "TERN Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    },
+    {
+      "id": "local-contexts-tk-bc",
+      "url": "https://localcontexts.org/ontology/tk-bc.ttl#",
+      "kind": "biocultural_ontology",
+      "title": "Local Contexts Traditional Knowledge (TK) & Biocultural (BC) Labels Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987000,
+      "updated_at": 1794987000
+    }
+  ]
+}
