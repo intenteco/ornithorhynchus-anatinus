@@ -1,0 +1,34 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/ornithorhynchus-anatinus>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Ornithorhynchus anatinus (Shaw, 1799)" ;
+    dwc:vernacularName "Platypus" ;
+    dwc:family "Ornithorhynchidae" ;
+    dwc:order "Monotremata" ;
+    dwc:taxonConceptID <https://biodiversity.org.au/afd/taxa/ac61fd14-4950-4566-b384-304bd99ca75f> ;
+    ecopunk:gbifUsageKey "2433376"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "31167"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:adultHeightM "0.15"^^xsd:double ;
+    ecopunk:adultLengthM "0.52"^^xsd:double ;
+    ecopunk:adultMassKg "1.7"^^xsd:double ;
+    ecopunk:coreBodyTempC "32.0"^^xsd:double ;
+    ecopunk:basalMetabolicRateW "3.4"^^xsd:double ;
+    prov:wasDerivedFrom <https://biodiversity.org.au/afd/taxa/ac61fd14-4950-4566-b384-304bd99ca75f> .
+
+
+
+
+{
+    ?animal ecopunk:taxon <https://ecopunk.org/entity/taxa/ornithorhynchus-anatinus> ;
+            ecopunk:grazesTarget ?plant .
+    ?plant ecopunk:taxon ?plantTaxon .
+    <https://ecopunk.org/entity/taxa/ornithorhynchus-anatinus> ecopunk:canGrazeTaxon ?plantTaxon .
+} => {
+    ?animal ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/ornithorhynchus-anatinus#morph_forage_graze_posture> .
+    ?plant ecopunk:receivesDefoliationImpulse "0.18"^^xsd:double .
+} .

@@ -1,11 +1,10 @@
 {
   "schema": "synth.project/v1",
   "name": "ornithorhynchus-anatinus",
-  "brief": "Ornithorhynchus anatinus (Shaw, 1799) — Platypus hypermedia species repository (South-Eastern Australia freshwater corridor). ECO-WP-12A covers taxonomic, monotreme osteology/myology, electrosensory/mechanosensory bill, dual-layer waterproof pelage, webbed forepaws, male calcaneal venom spur, joint ROM, InstanceState64 ontogeny, riparian electro-foraging ecology, and biocultural Country provenance; ECO-WP-12B will produce the 3-layer .vibe CAD and .hmc distribution.",
-  "sources": [
-    "ontology",
-    "source"
-  ],
-  "working": "dossier",
-  "delivered": "dist"
+  "domain": "biosphere",
+  "fiction": false,
+  "quality_profile": "production16",
+  "entry_source": "source/ornithorhynchus-anatinus.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml"
 }
